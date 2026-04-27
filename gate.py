@@ -31,8 +31,8 @@ from typing import List, Optional
 
 sys.path.insert(0, str(Path(__file__).parent / "scanner"))
 
-from secrets_scanner import scan_directory, has_blocking_findings, SecretFinding
-from cve_scanner import scan_cves, has_blocking_cves, CVEFinding
+from scanner.secrets_scanner import scan_directory, has_blocking_findings, SecretFinding
+from scanner.cve_scanner import scan_cves, has_blocking_cves, CVEFinding
 
 
 # ---------------------------------------------------------------------------
@@ -319,8 +319,8 @@ def main():
                 print(f"  [BLOCK] {r}")
         print()
 
-        from secrets_scanner import print_findings
-        from cve_scanner import print_cve_findings
+        from scanner.secrets_scanner import print_findings
+        from scanner.cve_scanner import print_cve_findings
         print_findings(secret_findings)
         print_cve_findings(cve_findings)
 
